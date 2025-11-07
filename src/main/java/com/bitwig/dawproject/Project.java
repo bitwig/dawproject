@@ -9,6 +9,7 @@ import jakarta.xml.bind.annotation.XmlElementRef;
 import jakarta.xml.bind.annotation.XmlElementWrapper;
 import jakarta.xml.bind.annotation.XmlRootElement;
 import jakarta.xml.bind.annotation.XmlSeeAlso;
+import jakarta.xml.bind.annotation.XmlType;
 
 import com.bitwig.dawproject.device.Device;
 import com.bitwig.dawproject.timeline.Timeline;
@@ -19,6 +20,7 @@ import com.bitwig.dawproject.timeline.Timeline;
  */
 @XmlRootElement(name = "Project")
 @XmlSeeAlso({Device.class, Timeline.class})
+@XmlType(propOrder = {"scenes", "structure", "application", "transport", "arrangement"})
 public class Project {
 	/** The version of the format. */
 	public static final String CURRENT_VERSION = "1.0";
