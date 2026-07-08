@@ -1,11 +1,13 @@
 package com.bitwig.dawproject.timeline;
 
 import jakarta.xml.bind.annotation.XmlAttribute;
+import jakarta.xml.bind.annotation.XmlElement;
 import jakarta.xml.bind.annotation.XmlElementRef;
 import jakarta.xml.bind.annotation.XmlIDREF;
 import jakarta.xml.bind.annotation.XmlRootElement;
 
 import com.bitwig.dawproject.Nameable;
+import com.bitwig.dawproject.RealParameter;
 
 /**
  * A Clip provides a clipped view on to a Timeline, and is used either on a
@@ -79,6 +81,15 @@ public class Clip extends Nameable {
 	/** Duration of fade-out. */
 	@XmlAttribute(required = false)
 	public Double fadeOutTime;
+
+	/**
+	 * Gain applied to the audio content of this clip, in addition to the
+	 * fade-in/fade-out envelope and independently of the volume of the channel this
+	 * clip plays on. Unity gain is the implied default when this element is
+	 * omitted.
+	 */
+	@XmlElement(name = "Gain", required = false)
+	public RealParameter gain;
 
 	/** Whether this clip should be played back. Default value is true. */
 	@XmlAttribute(required = false)
