@@ -517,6 +517,7 @@
     <xs:complexContent>
       <xs:extension base="nameable">
         <xs:sequence>
+          <xs:element name="Gain" type="realParameter" minOccurs="0"/>
           <xs:choice minOccurs="0">
             <xs:element ref="Timeline"/>
             <xs:element ref="Lanes"/>

@@ -100,6 +100,49 @@ public class DawProjectTest {
 	}
 
 	/**
+	 * Test storing and loading a clip with gain.
+	 *
+	 * @throws IOException
+	 *             Could not store or load the project
+	 */
+	@Test
+	public void saveAndLoadClipGain() throws IOException {
+		final Project project = createEmptyProject();
+		final Track masterTrack = Utility.createTrack("Master", EnumSet.noneOf(ContentType.class), MixerRole.MASTER, 1,
+				0.5);
+		final var audioTrack = Utility.createTrack("Audio", EnumSet.of(ContentType.AUDIO), MixerRole.REGULAR, 1, 0.5);
+		audioTrack.channel.destination = masterTrack.channel;
+		project.structure.add(masterTrack);
+		project.structure.add(audioTrack);
+
+		project.arrangement = new Arrangement();
+		final var arrangementLanes = new Lanes();
+		arrangementLanes.timeUnit = TimeUnit.BEATS;
+		project.arrangement.lanes = arrangementLanes;
+
+		final var audio = Utility.createAudio("white-glasses.wav", 44100, 2, 3.097);
+		final var audioClip = Utility.createClip(audio, 0, 8);
+		audioClip.contentTimeUnit = TimeUnit.SECONDS;
+		audioClip.gain = Utility.createRealParameter(Unit.LINEAR, 0.5);
+
+		final var clips = Utility.createClips(audioClip);
+		clips.track = audioTrack;
+		arrangementLanes.lanes.add(clips);
+
+		DawProject.validate(project);
+
+		final var file = File.createTempFile("testfile-clip-gain", ".dawproject");
+		DawProject.save(project, new MetaData(), new HashMap<>(), file);
+		final var loadedProject = DawProject.loadProject(file);
+
+		final var loadedLanes = (Lanes) loadedProject.arrangement.lanes;
+		final var loadedClips = (Clips) loadedLanes.lanes.get(0);
+		final var loadedGain = loadedClips.clips.get(0).gain;
+		Assert.assertEquals(Unit.LINEAR, loadedGain.unit);
+		Assert.assertEquals(0.5, loadedGain.value.doubleValue(), 0.0);
+	}
+
+	/**
 	 * Test storing a complex project.
 	 *
 	 * @throws IOException
